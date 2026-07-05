@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Лэйн Ивакура сайт</title>
+    <link rel="icon" href="iconart.jpg">
+    <style type="text/css">
+
+        body {
+            background: #8d9ba9;
+            font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            padding: 20px;
+            margin: 0; 
+            cursor: url('lain3232.png'), grabbing;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('leindsa1.png') no-repeat left;
+            opacity: 0,3;
+            pointer-events: none;
+            z-index: -1;
+        }
+         .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            align-items: flex-start;
+        }
+         .levayacolonka { 
+            width: 200px;
+            background: #989b9b;
+            padding: 20px;
+            border: 3px solid #000000;
+            margin: 0
+        }
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 0;
+        }
+       
+        
+         .container {
+            width: 800px;
+            margin: 0;
+            background: #ffffff;
+            padding: 30px;
+        } 
+        
+        h1 {
+            color:black;
+            text-align: center;
+            margin-top: 0;
+        }
+        p {
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            text-indent: 30px;
+        }
+        .left {
+            text-align: left;
+        }
+        .blink {
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0;}
+        }
+        img {
+            display: block;
+            margin: 20px auto;
+            border: 10px solid rgb(0, 0, 0);
+        }
+        .redSquare {
+            background: rgb(78, 77, 77);
+            width: 240px;
+            height: 30px;
+            transition: .3s;
+            position: relative;
+            right: 20px;
+        }
+        .redSquare:hover {
+            background: rgb(104, 104, 104);
+        }
+        a {
+            color:#161617;
+            text-decoration: none;
+            cursor: url('cidit3232.png'), grabbing;
+        }
+        .player-controls button {
+            width: 40px;
+            height: 24px;
+            background: #c0c0c0;
+            border: 2px outset #fff;
+            font-family: 'MS Sans Serif', serif;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1.2;
+        }
+        .player-controls button:active {
+            border-style: inset;
+        }
+         .player-controls input[type="range"] {
+        accent-color: #c0c0c0;
+        background: #fff;
+        border: 2px inset #c0c0c0;
+        height: 6px;
+    }
+    .kartinka {
+        position: relative; 
+        bottom: 0; 
+        margin-top: 950px;
+        right: 240px; 
+        z-index: 9999;
+        border: none;
+    }
+    .kartinka2 {
+        position: relative; 
+        bottom: 0px;
+        margin-top: 50px;
+        right: 540px; 
+        z-index: 9999;
+        border: none;
+    }
+    .kartinka3 {
+        position: relative; 
+        bottom: 0px;
+        margin-top: 1990px;
+        right: 1500px; 
+        z-index: 9999;
+        border: none;
+        width: 600;
+    }
+</style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="levayacolonka">
+        <h1>Странички</h1>
+        <div class="redSquare">
+            <p style="position: relative; left: 80px; font-weight: bold;"><a href="#">Главная</a><p>
+        </div>
+        <div class="redSquare">
+    <p style="position: relative; left: 80px; font-weight: bold;"><a href="https://piskodrashensk2012.neocities.org/kartinki">Картиночки</a></p>
+    </div>
+    <div class="redSquare">
+    <p style="position: relative; left: 80px; font-weight: bold;"><a href="https://piskodrashensk2012.neocities.org/meme">Мемы</a></p>
+    </div>
+    <div class="redSquare">
+    <p style="position: relative; left: 80px; font-weight: bold;"><a href="https://piskodrashensk2012.neocities.org/avtor">Авторы</a></p>
+    </div> 
+    <div class="redSquare">
+    <p style="position: relative; left: 80px; font-weight: bold;"><a href="https://piskodrashensk2012.neocities.org/cyberpunk">Киберпанк</a></p>
+    </div>
+    <p>Плеер</p>
+    
+<div class="player-controls" style="background: #d4d0c8; padding: 12px; border: 3px outset #fff; border-radius: 5px; max-width: 400px; margin: 20px auto;">
+    <div style="background: #fff; border: 2px inset #c0c0c0; padding: 5px; margin-bottom: 8px; font-family: 'MS Sans Serif', serif; font-size: 12px;">
+        🎵 <span id="nowPlaying">ending</span>
+    </div>
+
+    <div style="display: flex; gap: 5px; align-items: center;">
+        <button onclick="prevTrack()">⏮</button>
+        <button onclick="playPause()" id="playBtn">▶</button>
+        <button onclick="stopTrack()">⏹</button>
+        <button onclick="nextTrack()">⏭</button>
+        <span style="font-family: 'MS Sans Serif', serif; font-size: 13px; margin-left: 10px;">🔊</span>
+        <input type="range" min="0" value="70" max="100" style="width: 40px; height: 4px;" id="volumeControl">
+    </div>
+
+    <div style="margin-top: 8px; display: flex; align-items: center; gap: 1px;">
+        <span style="font-family: 'MS Sans Serif', serif; font-size: 11px;" id="currentTime">0:00</span>
+        <input type="range" min="0" max="100" value="0" style="flex: 1; height: 4px;" id="progressBar">
+        <span style="font-family: 'MS Sans Serif', serif; font-size: 11px;" id="totalTime">0:00</span>
+    </div>
+</div>
+<script>
+    let isPlaying = false;
+    let currentTrack = 0;
+    const tracks = [
+        {
+            name: 'ending',
+            src: 'ending.mp3'
+        },
+        {
+            name: 'opening',
+            src: 'opening.mp3'
+        }
+    ];
+
+    const audio = new Audio(tracks[currentTrack].src);
+    document.getElementById('volumeControl').addEventListener('input', function() {
+        const volumeValue = this.value / 100;
+        audio.volume = volumeValue;
+    });
+    document.getElementById('progressBar').addEventListener('input', function() {
+        if (audio.duration) {
+            const percent = this.value / 100;
+            audio.currentTime = percent * audio.duration;
+        }
+    });
+
+    function playPause() {
+        const btn = document.getElementById('playBtn');
+        if (isPlaying) {
+            btn.textContent = '▶';
+            audio.pause();
+            isPlaying = false;
+        } else {
+            btn.textContent = '⏸';
+            audio.src = tracks[currentTrack].src;
+            audio.play();
+            isPlaying = true;
+        }
+    }
+
+    function stopTrack() {
+        const btn = document.getElementById('playBtn');
+        btn.textContent = '▶';
+        audio.pause();
+        audio.currentTime = 0;
+        isPlaying = false;
+        document.getElementById('progressBar').value = 0;
+        document.getElementById('currentTime').textContent = '0:00';
+    }
+
+    function nextTrack() {
+        currentTrack = (currentTrack + 1) % tracks.length;
+        const track = tracks[currentTrack];
+        document.getElementById('nowPlaying').textContent = track.name;
+        audio.src = track.src;
+        if (isPlaying) {
+            audio.play();
+        }
+        document.getElementById('progressBar').value = 0;
+        document.getElementById('currentTime').textContent = '0:00';
+    }
+
+    function prevTrack() {
+        currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
+        const track = tracks[currentTrack];
+        document.getElementById('nowPlaying').textContent = track.name;
+        audio.src = track.src;
+        if (isPlaying) {
+            audio.play();
+        }
+        document.getElementById('progressBar').value = 0;
+        document.getElementById('currentTime').textContent = '0:00';
+    }
+    setInterval(() => {
+        if (isPlaying && audio.duration) {
+            const bar = document.getElementById('progressBar');
+            const time = document.getElementById('currentTime');
+            const percent = (audio.currentTime / audio.duration) * 100;
+            bar.value = percent;
+
+            const minutes = Math.floor(audio.currentTime / 60);
+            const seconds = Math.floor(audio.currentTime % 60);
+            time.textContent = minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+        }
+    }, 500);
+
+    audio.addEventListener('loadedmetadata', function() {
+        const totalTime = document.getElementById('totalTime');
+        const duration = audio.duration;
+        const minutes = Math.floor(duration / 60);
+        const seconds = Math.floor(duration % 60);
+        totalTime.textContent = minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+    });
+
+    audio.addEventListener('ended', function() {
+        nextTrack();
+    });
+</script>
+</div>
+    <div class="main-container">
+        <div class="container">
+            <h1><span class="blink">🎮</span>Чуваки привет<span class="blink">🎮</span></h1>
+            <p>Это сайт посвященный SEL (serial experiments lain)<br>Как я его люблю и тд. всем очень интересно знать.<br> Это аниме‑сериал 1998 года в жанрах киберпанк, психологический триллер и научная фантастика. Аниме стало культовым и повлияло на свой жанр. Удивительно, что каждое поколение вдохнавляется этим аниме, можно наверное сказать, <br>что оно для всех поколений кто имеет компьютер
+            </p>
+            
+            <img src="spin.gif"width="200">
+        </div>
+         <div class="container">
+            <h1 class="left">Почему я полюбила данное аниме?</h1>
+            <h2 class="left">На этот вопрос, отвечает ВЕСЬ текст снизу, но сначала хочу начать с малого.</h2>
+            <p>На периуд с 22-24 год моя самая главная мечта была это жить в виртуальном мире. Я тогда не имела о нем четкое представление, просто желания вообще не существовать в реальности.
+<p>Это желание я до сих пор помню, и когда я посмотрела Экспереметы Лэйн впервые, мой восторг из за того что концепция "сети" раскрывается там как реально отдельный мир и люди даже уходят туда путем некого  самоубийства не видел границ. Тем более, со своим богом.
+<p>Дальше, некоторые наверное знают о моем желании в прошлом стать крутым хакером и так далее. Сейчас я говорю о рыцарях. Сколько бы хрени они не делали по отношению к миру лэйн, согласитесь ребят что это реально крутые хакеры. Кто бы мог подумать что обычная домохозяйка была одной из создателей "Фантомы" путём которой управляла разумом детей? Их взаимодействия с Лэйн в целом, типо, реально умные люди, они знают как управлять не только техникой. Я не помню в каком из эпизодов, но я помню когда нам первый раз показали ту домохозяйку, у нее там был какой то монолог или просто строчка, она была крутой.</p></p></p>
+            <img src="pixlain.gif"width="300">
+        </div>  
+        <div class="container">
+            <h1 class="left">Лэйн- богиня</h1>
+            <p>Лэйн безумно вдохновляет. "берегитесь если 8классница берет в руки учебник информатики" 
+<p>Если опираться на игру, то там ей вообще 12.. И лэйн реально просто взяла и начала изучать компьютеры всякие и тд, в 14 создала свой ИИ. И прикол в том, что лэйн просто взяла и начала делать. Она не была какой то там "избранной", она не творение цифрового бога, нет, она начала самостоятельно изучать информатику потому что реальный мир вокруг нее умер. Язык программирования был единственный для нее язык который ее не придаёт. Единственное что остается стабильным, это компьютер.
+<p>Лэйн в принципе перевернула мое видение в программирование. Раньше, я хотела идти в айти только из за того что "ыы ну будет круто сделать что то типа Варкрафта" или "ну циферки, нолики, компуктер, о еман заработок 300к" После просмотра и что главное понимания данного тайтла, сама информатика стала мне интересна, сама сеть, ее язык, да даже если говорить о системе счисления. Ты некоторые числа, записываешь в буквы. Я дальше могу зайти на тему что мол числа это математика, а математика это язык вселенной, но уже тогда буду отходить от темы. <p>Короче сама мысль о том, что я как раз прям сейчас могу выучиться и быть как Лэйн(в плане познаний в информатике). Она мне показала что надо просто начать делать, не ждать пока кто-то тебе что то объяснит, просто бери и делай, учись. Вообщем теперь, я хочу заниматься айти потому что это реально то, что контролируется только тобой, ошибка- твоя ошибка, если ты не знаешь в чем ошибка, плохо ищешь, если ты находишь ошибку, ты ее легко исправляешь. Все зависит только от тебя. Когда ты начинаешь писать код, ты становишься своего рода "богом" того, чего ты создаёшь и это безумно приятное чувство. Чувство, что контроль над ситуацией в твоих руках и ты ее отлично контролируешь
+<p>"Мир рухнул? хорошо, тогда я создам свой. И начну прямо сейчас."</p></p></p></p></p>
+            <img src="boglain.jpg"width="300">
+        </div>  
+        <div class="container">
+            <h1 class="left">Лэйн повлияла на свой жанр.</h1>
+            <p>Безумно впечатляет то, как лэйн повлияла на свой жанр именно киберпанка.
+До лэйн классический киберпанк был про внешнее: Мегакорпорации, Кибер-ималанты, борьба за власть
+Лэйн сделала киберпанк про внутреннее: Реальна ли моя личность? Где проходит грань между мной и сетью?
+<p>Она превратила киберпанк из жанра "мир будущего" жанр про кризис идентичности в настоящем.
+<p>Она показала сеть как "коллективное бессознательное"
+<p>Бог в Экспериментах Лэйн это не корпорация, а ребенок. в классическом киберпанке бог- это система, ИИ, или корпорация.  У Эксперементах Лэйн это 12летняя девочка, которая не просила этой силы и не знает, что с ней делать.
+<p>Лэйн ввела понятие "сетевая аутентичность". Лэйн задаёт вопрос: если я могу быть кем угодно в сети - то кто я на самом деле? 
+<p>Эксперименты Лэйн, то аниме, где сеть переплетена с сознанием. Где границы между реальным миром и сетью стираются.</p></p></p></p></p></p>
+<img src="cyberpunklain.gif"width="300">
+        </div>
+         <div class="container">
+            <h1 class="left">Аниме про всё</h1>
+            <p>Эксперименты Лэйн, аниме, про всё, что делает человека человеком.
+Дружба, эскапизм, одиночество, идентичность, жертвенность.
+Мама всегда мне говорит, что "нету ничего роднее семьи", "тебя кроме нас никто не примет". 
+Кардинально не согласна с этим. <p>Лэйн показывает ещё тему дружбы что является недюжинным для своего жанра. Лэйн стирает себя ради ПОДРУГИ, ради ее блага, хотя казалось вообще изначально что лэйн ее как таковой и не считает.
+<p>Алиса была одним из важнейших персонажей в Лэйн, Алиса показала той реальность, показала ей что ее любят. Друзья порой это таж самая семья. Благодаря Лэйн я понимаю что мы все социальные существа, и мы не можем всю жизнь опираться только на свою семью как на некое племя, мы должны иметь так же и друзей, которые покажут и помогут там, где не сможет помочь семья. Так же друзья это те люди, которым ты тоже учишься оказывать помощь и поддержку, когда в семье это особого не требуется.
+<p>Так же я считаю что помимо всех тем описанных ранее, в данном тайтле филигранно показана тама религии. В отличии от Евангелиона, где выбора как такового особо нет, Сериал Лэйн  спрашивает, во что мы верим когда все вокруг рушится? в бога? в код? в людей?</p></p></p>
+<img src="animeprovso.gif"width="300">
+         </div>
+         <div class="container">
+          <h1 class="left">Сама Эстетика</h1>
+          <p>Сама эстетика экспериментов лэйн это просто Эксельсиор. Воистину гениально.
+<p>Пока мы заводим в пинтерест "киберпанк" и нам показывают фиолетовый неон, Лэйн это бесконечные провода сравнены с крысиным королём, куча старых компьютеров, гул проводов. Грязные гитарные соло(до сих пор переслушиваю каждый день момент где Лэйн себя подсоединяет к сети, а на фоне ОЧЕНЬ длинное гитарное соло переходящее в джаз) Эта бесконечная непонятность... Меня восхищает еще система охлаждения у Лэйн.
+<p>Куча всяких программ, модифицирование чего то. Помните гипер крысу? ОН ЖЕ ТОЖЕ ОЧЕНЬ ХОРОШ. его сумасшествие, че это вообще за непонятные надписи на его устройствах. В лэйн техногии не просто инструменты, а продолжение человека, Как же это всё круто визуализировали.. отвал башки что называется)))))
+<p>Глитч- как напоминание о том, что реальность ломается
+<p>Шум- как голос сети, который всегда рядом.
+<p>Кстати не отходя от кассы. Помните в начале каждой серии "наше время наши дни ХАХАХАХАХАХАХ"? 
+авторы напоминают что это все происходит сейчас, в наше время.  Сеть существует и живёт сейчас тут, с нами. А смех, это смех не радости от происходящего, это смех безумия и от сумасшествия что царит во круг.</p></p></p></p></p></p>
+          <img src="provoda.jpg"width="300">
+          </div>
+          <div class="container">
+          <h1 class="left">Игра</h1>
+          <p>Существует много теорий по Лэйн, некоторые считают, что игра и сериал никак не связаны, мол две разные реальности.
+Однако я сторонник мнения о том, что одно без другого существовать не может. Сериал-это прямое продолжение игры, благодаря этому я и объясняю всю странность происходящего вокруг лэйн в сериале.
+Лэйн в игре убила себя, для того что бы остаться в сети, однако эта ее сетевая копия осталась жить в мире.<p> И вот она в сериале в новом мире и основывается. Всю странность происходящего: дым из пальцев, че за красные пятна у дома,
+я объясняю тем, что Лэйн изначально там не настоящая.
+<p>Лэйн и по характеру же отличается. Спорю что любой скажет что в игре Лэйн "какая то... более живая..." потому что так и есть. В игре, Лэйн-живее всех живых.
+<p>И опираясь на это, я смело заявляю что мне ОЧЕНЬ нравится живая лэйн. Кадры с ней из игры я готова пересматривать вечность. Лэйн богиня, Лэйн мой идол, Лэйн та, к которой я стремлюсь, которая меня вдохновляет, которая поменяла где то мое мнение, где то мое видение мира. Она показала то, к чему реально можно стремиться. Она помогла мне найти таких же как я, сериал показывает нам все одиночество всё Лэйн, семья не настоящая, мир во круг нее не настоящий, настоящая ли она? Лэйн показывает свое одиночество, и помогла мне избавиться от своего (РЕБЯТА ИЗ ФОРУМА КТО БУДЕТ ЭТО ЧИТАТЬ, Я ПРО ВАС!!)
+<p>Самое важное: Лэйн помогает мне осознавать себя, помогает мне понимать что мне реально нравится, что я хочу делать в жизни, помогает мне бороться с ленью. Сколько бы мне отец не говорил годных цитат и не разговаривал со мной мол "надо делать как надо, как не надо делать не надо" и я благодарна ему за это, но со мной не работает "надо учиться на чужих ошибках". Я осознаю все сама,постепенно, и Лэйн помогает мне в этом, осознавать себя. Да, Лэйн, моя богиня, и с людьми из форума которые разделяют мое мнение, я соединена. Лэйн говорит мне что я соединена и я не одинока.(простите если это звучит по сектански..)</p></p></p></p></p>
+          <img src="igralain.gif"width="300">
+     </div> 
+</div>
+<img src="vpigame.png"width="300" class="kartinka">
+<img src="vpolnayrost.png"width="400" class="kartinka2">
+<img src="lainspin.gif"width="600" class="kartinka3">
+</body>
+</html>

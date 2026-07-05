@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset=UTF-8>
+    <title>Арт</title>
+    <link rel = "icon" href = "iconkartinky.jpg">
+    <style type = "text/css">
+        body {
+            background-image: url(fondlyart.jpg);
+            background-size: cover;
+            background-position: no-repeat;
+            font-family: Comic Sans, sans-serif;
+            padding: 20px;
+            margin: 0; 
+            cursor: url('lain3232.png'), grabbing;
+        }
+         
+        .container {
+            width: 650px;
+            margin: 0 auto;
+            background: #241212;
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        } 
+        .gallery img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            cursor: url('cidit3232.png'), grabbing;
+            border: 3px solid #fff;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+            border-color: #FFD700;
+        }
+       
+
+        /* Попап */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            cursor: url('cidit3232.png'), grabbing;
+        }
+        #popup img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+        #closeBtn {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            font-family: Arial;
+            transition: 0.3s;
+        }
+        #closeBtn:hover {
+            color: #ff9999;
+            transform: scale(1.2);
+        }
+        h1 {
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            color: #ffffff;
+             text-shadow:
+             -1px -1px 0 #000,
+            1px -1px 0 #000,
+            -1px 1px 0 #000,
+            1px 1px 0 #000;
+        }
+         .kartinka {
+            position: relative;
+            border: none !important;
+            bottom: 1100px;
+            left: 900px;
+            width: 300px;
+            z-index: 9999;
+         }
+          .kartinka2 {
+            position: relative;
+            border: none !important;
+            bottom: 1100px;
+            right: 350px;
+            width: 300px;
+            z-index: 9999;
+         }
+    </style>
+    </head>
+    <body>
+        <center>
+        <h1>Тут арты и просто крутые картинки с лэйн которые мне по нраву</h1>
+        </center>
+         <div class="container">
+            <div class="gallery">
+            <img src="art1.jpg" onclick="openPopup(this.src)">
+            <img src="art2.jpg"onclick="openPopup(this.src)">
+            <img src="art3.jpg"onclick="openPopup(this.src)">
+            <img src="art4.jpg"onclick="openPopup(this.src)"> 
+            <img src="art52.jpg"onclick="openPopup(this.src)"> 
+            <img src="art67.jpg"onclick="openPopup(this.src)"> 
+            <img src="art7.jpg"onclick="openPopup(this.src)"> 
+            <img src="art8.jpg"onclick="openPopup(this.src)"> 
+            <img src="art9.jpg"onclick="openPopup(this.src)"> 
+            <img src="art10.jpg"onclick="openPopup(this.src)">
+            <img src="art11.jpg"onclick="openPopup(this.src)">
+            <img src="art12.jpg"onclick="openPopup(this.src)">
+            <img src="art13.jpg"onclick="openPopup(this.src)">
+            <img src="art14.jpg"onclick="openPopup(this.src)">
+            <img src="art15.jpg"onclick="openPopup(this.src)">
+            </div>
+        </div> 
+         <div id="popup" onclick="closePopup()">
+    <span id="closeBtn">&times;</span>
+    <img id="popupImage">
+</div>
+<script>
+    function openPopup(src) {
+        document.getElementById('popup').style.display = 'flex';
+        document.getElementById('popupImage').src = src;
+    }
+
+    function closePopup() {   // ← убрала src, потому что он не нужен
+        document.getElementById('popup').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closePopup();
+    });
+</script>
+        <img src="artgif.gif" class="kartinka">
+        <img src="artgif.gif" class="kartinka2">
+    </body>
+    </html>
